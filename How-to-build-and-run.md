@@ -42,3 +42,15 @@ All dependencies in this project are managed by `uv` which resolves all dependen
     uv run ruff check
     ```
 
+**Library Installation:**
+
+Install the library:
+```sh
+uv pip install fabric-cicd
+```
+Install a specific version:
+```sh
+uv pip install fabric-cicd==0.1.33
+```
+
+
