@@ -35,7 +35,7 @@ The function will print out logging messages in a grey color to the console, inc
 
 **Development process:**
 
-Guidelines on the development process can be found in CONTRIBUTING.md in the repository. Using the debugging tools described above during development is strongly encouraged and provides a useful way to test code changes end to end. 
+Specific guidelines on the development process can be found in `CONTRIBUTING.md` in the repository. Using the debugging tools described above during development is strongly encouraged and provides an effective way to test code changes end to end. 
 
 ### Onboarding New Item Types
 
@@ -133,7 +133,7 @@ The public documentation for `fabric-cicd` currently lives on GitHub pages. Here
  * Information about the `fabric-cicd` project, including topics on project support, security, and license
 
 
-When making documentation updates, create a new GitHub issue using the documentation issue template. Ensure the information is placed in the relevant page(s). It is strongly recommended to use the following command to test and validate documentation changes during development:
+When making documentation updates, create a new GitHub issue using the documentation issue template. Ensure the new/updated documentation information is placed in the relevant page(s). Use the following command to test and validate documentation changes during development:
 ```sh
 uv run mkdocs serve
 ```
