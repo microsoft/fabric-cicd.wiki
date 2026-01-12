@@ -115,11 +115,9 @@ Configuration utilities:
 
 **Formatting, Logging, and Error Handling:**
 
-Color formatting - used in the console
-
-Logging framework - includes logging utilities, defines different logging levels and formats based on type of log
-
-Custom Exceptions - custom exceptions defined for `fabric-cicd`, used in error-handling
+ * Color formatting - used in the console
+ * Logging framework - includes logging utilities, defines different logging levels and formats based on type of log
+ * Custom Exceptions - custom exceptions defined for `fabric-cicd`, used in error-handling
 
 
 **Item Metadata Management:**
@@ -132,13 +130,43 @@ Custom Exceptions - custom exceptions defined for `fabric-cicd`, used in error-h
 
 **Validation:**
 
-Group of validation functions used to validate user input, such as workspace id, repository directory, environment, etc. 
-
-Group of functions to check file types and library version. 
+ * Group of validation functions used to validate user input, such as workspace id, repository directory, environment, etc. 
+ * Group of functions to check file types and library version. 
 
 ### _items Module
 
+* A file defined per Fabric item type supported in `fabric-cicd`
+* Used specifically in the publishing of items to a Fabric workspace
+* Contains a wrapper publish function which accepts a `FabricWorkspace` object and calls the `_publish_item()` method from `FabricWorkspace` class
+* The file may include custom logic for special handling of the given item type during deployment (pre/post-processing)
+* The wrapper functions of the item types are called within the `publish_all_items()` function in a defined order
 
 
 ### _parameter Module
+
+**Supported Parameters:**
+  * `find_replace`
+  * `key_value_replace`
+  * `spark_pool`
+  * `semantic_model_binding` 
+
+**Parameter Utilities:**
+  * Group of varying functions used in the `FabricWorkspace` and `Parameter` classes
+  * Functionalities include: parameter value extraction, parameter validation, and parameter processing
+
+**Parameter Validation:**
+ * Validation is managed by the `Parameter` class
+ * Responsible for loading the `parameter.yml` file to a Python dictionary and validating its contents
+ * Validation areas include: file existence, YAML syntax, load, structure, data types, specific parameters (names, key/values, specific properties), environment keys, optional filters
+
+**Advanced Features:**
+ * Include using regex pattern for `find_value`, variables for `replace_value`, file filters, etc.
+ * See documentation [here](https://microsoft.github.io/fabric-cicd/latest/how_to/parameterization/#advanced-find-and-replace)
+
+**Parameter Templates:**
+ * Use multiple parameter files and choose to apply or not apply during a deployment 
+ * Splitting large parameter file into smaller files
+ * Reference parameter template paths within the main `parameter.yml` file
+ * See documentation [here](https://microsoft.github.io/fabric-cicd/latest/how_to/parameterization/#parameter-file-templates)
+
  
