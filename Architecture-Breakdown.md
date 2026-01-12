@@ -104,7 +104,7 @@ Dependency Management during Deployment:
 
 **Configuration Deployment Management:**
  
-Logic that is called in the `deploy_with_config()` function used in the Configuration Deployment approach. 
+Logic that is called within the `deploy_with_config()` function used in the Configuration Deployment approach. 
 
 Configuration utilities:
  * Contains various functions responsible for loading a validated `config.yml` file to a Python dictionary, extracting the settings provided, and handling config value overrides
@@ -116,15 +116,29 @@ Configuration utilities:
 **Formatting, Logging, and Error Handling:**
 
 Color formatting - used in the console
+
 Logging framework - includes logging utilities, defines different logging levels and formats based on type of log
+
 Custom Exceptions - custom exceptions defined for `fabric-cicd`, used in error-handling
 
 
 **Item Metadata Management:**
 
+`Item` class:
+ * Used to store item metadata and process items during deployment
+
+`File` class:
+ * Used to store file metadata and process source control files of a given item during deployment
+
 **Validation:**
 
+Group of validation functions used to validate user input, such as workspace id, repository directory, environment, etc. 
+
+Group of functions to check file types and library version. 
+
 ### _items Module
+
+
 
 ### _parameter Module
  
