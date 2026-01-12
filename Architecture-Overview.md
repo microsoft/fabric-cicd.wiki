@@ -1,3 +1,5 @@
+### Structure
+
 The `fabric-cicd` package contains four modules:
 
 1. **fabric_cicd:**
@@ -10,7 +12,7 @@ The `fabric-cicd` package contains four modules:
    * Internal module that contains the `_parameter.py` and `_utils.py` files responsible for the validation and load of the parameter YAML file as well as other parameterization-related features
 
 
-**Interface:**
+### Interface
 
 Deployment is broken down into two operation types:
 
