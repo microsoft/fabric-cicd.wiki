@@ -115,9 +115,14 @@ Configuration utilities:
 
 **Formatting, Logging, and Error Handling:**
 
- * Color formatting - used in the console
- * Logging framework - includes logging utilities, defines different logging levels and formats based on type of log
- * Custom Exceptions - custom exceptions defined for `fabric-cicd`, used in error-handling
+ * Color:
+    * Color formatting defined and used in the console
+ * Logging: 
+    * Includes logging utilities
+    * Defines different logging levels through specific formatting based on log type, e.g., debug (grey), error (red), info (white), warning (yellow)   
+ * Custom Exceptions:
+    * Custom exceptions specially defined for `fabric-cicd`
+    * Used in error-handling
 
 
 **Item Metadata Management:**
