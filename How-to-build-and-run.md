@@ -1,5 +1,5 @@
 
-## Working with `uv` and `ruff`
+### Working with `uv` and `ruff`
 In `fabric-cicd` we rely on `uv` for fast, reproducible dependency management and virtual environment handling and `ruff` for code formatting and linting. 
 
 **Prerequisites:**
