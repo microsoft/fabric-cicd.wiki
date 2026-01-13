@@ -52,8 +52,10 @@ target_workspace = FabricWorkspace(
     # token_credential=token_credential,
 )
 
-# 7. Uncomment the operation(s) to test
+# 7. Uncomment publish operation to test
 # publish_all_items(target_workspace)
+
+# 8. Uncomment unpublish operation to test
 # unpublish_all_orphan_items(target_workspace)
 ```
 
@@ -66,7 +68,7 @@ uv run python devtools/debug_local.py
 
 #### debug_local config.py
 
-**Purpose**: Test configuration-based deployment workflows using a `config.yml` file.
+**Purpose**: Test configuration-based deployment workflows using a `config.yml` file. See [configuration deployment](https://microsoft.github.io/fabric-cicd/latest/how_to/config_deployment/) for more information.
 
 **Use Cases**:
 
@@ -77,18 +79,18 @@ uv run python devtools/debug_local.py
 **Configuration**:
 
 ```python
-# 1. Enable required feature flags
+# 1. Enable debug logging (optional)
+# change_log_level()
+
+# 2. Enable required feature flags
 append_feature_flag("enable_experimental_features")
 append_feature_flag("enable_config_deploy")
 
-# 2. Point to your config file
+# 3. Point to your config file
 config_file = "path/to/config.yml"
 
-# 3. Set environment
+# 4. Set environment
 environment = "dev"
-
-# 4. Enable debug logging (optional)
-# change_log_level()
 
 # 5. Run deployment
 deploy_with_config(
@@ -105,33 +107,33 @@ uv run python "devtools/debug_local config.py"
 
 #### debug_parameterization.py
 
-**Purpose**: Validate `parameter.yml` files without running actual deployments.
+**Purpose**: Validate the `parameter.yml` file without running actual deployments. See [parameterization](https://microsoft.github.io/fabric-cicd/latest/how_to/parameterization/) for more information.
 
 **Use Cases**:
 
 -   Test parameter file structure and syntax
 -   Verify parameter values exist for target environment
--   Validate parameter files before committing
+-   Validate parameter configurations
 
 **Configuration**:
 
 ```python
-# 1. Set repository directory containing parameter.yml
-repository_directory = "path/to/workspace"
-
-# 2. Define item types to validate against (optional)
-#item_type_in_scope = ["DataPipeline", "Notebook", "Environment"]
-
-# 3. Set target environment
-environment = "PPE"
-
-# 4. Use custom parameter file location (optional)
-# parameter_file_path = "path/to/custom/parameter.yml"
-
-# 5. Enable debug logging (optional)
+# 1. Enable debug logging (optional)
 # change_log_level()
 
-# 6. Run the validaion function using the defined input
+# 2. Set repository directory containing parameter.yml
+repository_directory = "path/to/workspace"
+
+# 3. Define item types to validate against (optional)
+#item_type_in_scope = ["DataPipeline", "Notebook", "Environment"]
+
+# 4. Set target environment
+environment = "PPE"
+
+# 5. Use custom parameter file location (optional)
+# parameter_file_path = "path/to/custom/parameter.yml"
+
+# 6. Run the validation function using the defined input
 validate_parameter_file(
     repository_directory=repository_directory,
     # Uncomment to consider specific item types
@@ -153,14 +155,6 @@ validate_parameter_file(
 ```powershell
 uv run python devtools/debug_parameterization.py
 ```
-
-This script will:
-
--   Parse the parameter file
--   Validate structure and required fields
--   Check that all parameters for the specified environment exist
--   Report any errors or warnings
-
 #### debug_api.py
 
 **Purpose**: Test Fabric REST API calls directly without going through full deployment workflows.
@@ -176,18 +170,18 @@ This script will:
 **Configuration**:
 
 ```python
-# 1. Configure authentication (optional)
+# 1. Enable debug logging (optional)
+# change_log_level()
+
+# 2. Configure authentication (optional)
 # Replace None with credential when using SPN auth
 token_credential = None  # Uses DefaultAzureCredential if None
 
-# 2. Set workspace ID if needed
+# 3. Set workspace ID if needed
 workspace_id = "your-workspace-id"
 
-# 3. Configure the API endpoint
+# 4. Configure the API endpoint
 api_url = f"{constants.DEFAULT_API_ROOT_URL}/v1/workspaces/{workspace_id}..."
-
-# 4. Enable debug logging (optional)
-# change_log_level()
 
 # 5. Make the API call
 response = fe.invoke(
@@ -202,13 +196,6 @@ response = fe.invoke(
 ```powershell
 uv run python devtools/debug_api.py
 ```
-
-This script provides direct access to Fabric REST APIs using the `FabricEndpoint` class, allowing to:
-
--   Test any Fabric REST API endpoint
--   Input HTTP methods and request bodies
--   Debug API responses without deployment overhead
--   Validate API changes during development
 
 #### pypi_build_release_dev.ps1
 
@@ -270,24 +257,9 @@ uv run pytest tests/test_specific.py -v
 uv run pytest -k "test_pattern" -v
 ```
 
-## Additional Resources
+### Additional Resources
 
--   [Contribution Guide](../contribution.md) - Setup instructions and PR requirements
--   [Feature Flags](optional_feature.md#feature-flags) - Available feature flags for advanced scenarios
--   [Getting Started](getting_started.md) - Basic installation and authentication
--   [Microsoft Fabric API Documentation](https://learn.microsoft.com/en-us/rest/api/fabric/core/) - Official API reference
-
-## Getting Help
-
-If you're still experiencing issues after following this guide:
-
-1. **Enable debug logging** and capture the complete error log
-2. **Check existing issues** on [GitHub](https://github.com/microsoft/fabric-cicd/issues)
-3. **Create a new issue** using the appropriate template:
-    - [Bug Report](https://github.com/microsoft/fabric-cicd/issues/new?template=1-bug.yml)
-    - [Question](https://github.com/microsoft/fabric-cicd/issues/new?template=4-question.yml)
-4. **Include the following** in your issue:
-    - fabric-cicd version (`pip show fabric-cicd`)
-    - Python version (`python --version`)
-    - Relevant portions of `fabric_cicd.error.log` (redact sensitive information)
-    - Minimal code to reproduce the issue
+- [Contribution Guide](https://github.com/microsoft/fabric-cicd/blob/main/CONTRIBUTING.md) - Setup instructions and PR requirements
+- [Feature Flags](optional_feature.md#feature-flags) - Available feature flags for advanced scenarios
+- [Getting Started](getting_started.md) - Basic installation and authentication
+- [Microsoft Fabric API Documentation](https://learn.microsoft.com/en-us/rest/api/fabric/) - Official API reference
