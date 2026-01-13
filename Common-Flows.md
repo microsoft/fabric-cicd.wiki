@@ -1,42 +1,3 @@
-### Debugging and Development
-
-**Debug scripts:**
-
-The `devtools` folder in the repository contains various templatized scripts that can be used to debug during development and/or when interacting with `fabric-cicd` as an end user. 
-
-The folder includes the following scripts:
-  * **`debug_api.py`**
-     * Run this script to make Fabric REST API calls directly without running a full `fabric-cicd` deployment
-     * Use the default constant value for the root of the API url, override the value, or disregard entirely (customizable)
-     * Authenticate via user auth or pass in token credential value for alternate identity auth (e.g., SPN)
-     * **Use cases:** make adhoc API calls (e.g., get item definition for specific items), test Fabric REST APIs during development (e.g., when onboarding a new item type or using APIs for pre/post processing steps), or debug API failures that happened during deployment
-
-  * **`debug_local.py`**
-     * Run this script to deploy Fabric items locally using the legacy approach
-     * Connect to your own repository directory or use the sample repository directory provided in the repo (`sample` -> `workspace`)
-     * **Use cases:** run an adhoc deployment via user auth or pass in a token credential (e.g., SPN), debug a failing deployment, or test a deployment after introducing changes to the codebase 
-  * **`debug_local config.py`**
-     * Run this script to deploy Fabric items locally using the configuration deployment approach
-     * Create a `config.yml` file, add the necessary configurations, and pass in the proper path to the file in the deploy function
-     * In `config.yml`, reference your own repository directory or use the sample repository directory provided in the repo (`sample` -> `workspace`)
-     * **Use cases:** run an adhoc deployment via user auth or another type of auth (e.g., SPN), debug a failing deployment, or test a deployment after introducing changes to the codebase
-  * **`debug_parameterization`**
-     * Run this script to validate a `parameter.yml` that will be used during deployment
-     * Create your own `parameter.yml` file or use the sample `parameter.yml` provided in the repo (`sample` -> `workspace`)
-     * **Use cases:** run an adhoc validation on the parameter file, debug issues or validation failures with parameters, or test changes made to parameterization codebase
-  
-**Debug mode:**
-
-Deployments in `fabric-cicd` can be run in "debug mode" by enabling the following in your deployment script:
-```py
-change_log_level()
-```
-The function will print out logging messages in a grey color to the console, including the API requests and responses called throughout a deployment run. The additional information can be helpful when debugging a deployment. When the function is absent, the console prints minimal logs that show deployment progress. 
-
-**Development process:**
-
-Specific guidelines on the development process can be found in `CONTRIBUTING.md` in the repository. Using the debugging tools described above during development is strongly encouraged and provides an effective way to test code changes end to end. 
-
 ### Onboarding New Item Types
 
 Here are some guidelines when adding support for a new item type in `fabric-cicd`:
@@ -97,8 +58,8 @@ def func_process_file(workspace_obj: FabricWorkspace, item_obj: Item, file_obj: 
     # Return the modified file contents
     return file_obj.contents
 ```
-  * Add the new `publish_{itemtype-plural}` function to `_init_.py` in `_items`
-  * Then add the function to `publish_all_items()` in the `publish.py` file. **Ensure the `publish_{itemtype-plural}` function is added in a logical order**, it must be called BEFORE any item types that can reference this particular item type, ex: Environments published before Notebooks and Notebooks published before Data Pipelines 
+  * Add the new `publish_{itemtype-plural}()` function to `_init_.py` in `_items`
+  * Then add the function to `publish_all_items()` in the `publish.py` file. **Ensure the `publish_{itemtype-plural}()` function is added in a logical order**, it must be called BEFORE any item types that can reference this particular item type, ex: Environments published before Notebooks and Notebooks published before Data Pipelines 
   * Once order is set in `publish_all_items()` add the item type to a list defined within `unpublish_all_orphan_items()` in `publish.py`. The order of item types follows the reverse ordering defined in `publish_all_items()` so the item type should be added in a specific position in the list, ex: Data Pipeline gets unpublished before Notebooks and Notebooks get unpublished before Environments
   * Be sure to use the debugging scripts available in `devtools` to test end to end deployment scenarios of the new item type
   * Document the new item type support in the `item_types.md` page under `how_to`. Include information on parameterization requirements and other critical points relevant to deploying this item type
