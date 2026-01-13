@@ -1,17 +1,35 @@
-The `devtools/` directory contains several scripts to help contributors test and debug their code changes before submitting pull requests.
+### Debugging and Development
+
+### Debug Mode
+
+Deployments in `fabric-cicd` can be run in "debug mode" by enabling the following in your deployment script:
+```py
+change_log_level()
+```
+The function will print out logging messages in a grey color to the console, including the API requests and responses called throughout a deployment run. The additional information can be helpful when debugging a deployment. When the function is absent, the console prints minimal logs that show deployment progress. 
 
 ### Debug Scripts
+
+The `devtools/` directory contains several scripts to help contributors test and debug their code changes before submitting pull requests.
+
+The folder includes the following scripts:
 
 #### debug_local.py
 
 **Purpose**: Test full deployment workflows locally against a Microsoft Fabric workspace.
+ 
+**How To**: 
 
+-  Connect to your own repository directory or use the sample repository directory provided in the repo (`sample` -> `workspace`)
+   
 **Use Cases**:
 
 -   Validate changes to publish/unpublish logic
 -   Test deployments against different workspace configurations (item types, folder structures, sizes)
 -   Debug item type-specific deployment issues
 -   Verify feature flag behavior
+-   Test a deployment after introducing changes to the codebase
+-   Run an ad hoc deployment via user auth or pass in a token credential (e.g., SPN)
 
 **Configuration**:
 
@@ -68,11 +86,18 @@ uv run python devtools/debug_local.py
 
 **Purpose**: Test configuration-based deployment workflows using a `config.yml` file. See [configuration deployment](https://microsoft.github.io/fabric-cicd/latest/how_to/config_deployment/) for more information.
 
+**How To**:
+
+-   Create a `config.yml` file, add the necessary configurations, and pass in the proper path to the file in the deploy function
+-   In `config.yml`, reference your own repository directory or use the sample repository directory provided in the repo (`sample` -> `workspace`)
+
 **Use Cases**:
 
 -   Validate the experimental `deploy_with_config` feature
 -   Test deployments with custom configurations
 -   Debug configuration file parsing and validation
+-   Test a deployment after introducing changes to the codebase
+-   Run an ad hoc deployment via user auth or another type of auth (e.g., SPN)
 
 **Configuration**:
 
@@ -107,11 +132,18 @@ uv run python "devtools/debug_local config.py"
 
 **Purpose**: Validate the `parameter.yml` file without running actual deployments. See [parameterization](https://microsoft.github.io/fabric-cicd/latest/how_to/parameterization/) for more information.
 
+**How To**:
+
+-    Create your own `parameter.yml` file or use the sample `parameter.yml` provided in the repo (`sample` -> `workspace`)
+
 **Use Cases**:
 
 -   Test parameter file structure and syntax
 -   Verify parameter values exist for target environment
 -   Validate parameter configurations
+-   Debug validation failures with parameters
+-   Test changes made to parameterization codebase
+-   Run an ad hoc validation on the parameter file
 
 **Configuration**:
 
@@ -157,6 +189,11 @@ uv run python devtools/debug_parameterization.py
 
 **Purpose**: Test Fabric REST API calls directly without going through full deployment workflows.
 
+**How To**:
+
+-   Use the default constant value for the root of the API url, override the value, or disregard entirely (customizable)
+-   Authenticate via user auth or pass in token credential value for alternate identity auth (e.g., SPN)
+
 **Use Cases**:
 
 -   Debug and validate Fabric API endpoints
@@ -164,6 +201,7 @@ uv run python devtools/debug_parameterization.py
 -   Prototype new API integrations
 -   Verify authentication and authorization
 -   Troubleshoot API-specific issues
+-   Make ad hoc API calls (e.g., get item definition for specific items)
 
 **Configuration**:
 
@@ -214,6 +252,10 @@ cd devtools
 ```
 
 **Warning:** This script requires TestPyPI credentials configured in your environment. It's typically only used by maintainers preparing releases.
+
+### Development Process
+
+Specific guidelines on the development process can be found in [`CONTRIBUTING.md`](https://github.com/microsoft/fabric-cicd/blob/main/CONTRIBUTING.md) in the repository. Using the debugging tools described above during development is strongly encouraged and provides an effective way to test code changes end to end. 
 
 ### Testing Your Changes
 
