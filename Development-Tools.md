@@ -300,6 +300,6 @@ uv run pytest -k "test_pattern" -v
 ### Additional Resources
 
 - [Contribution Guide](https://github.com/microsoft/fabric-cicd/blob/main/CONTRIBUTING.md) - Setup instructions and PR requirements
-- [Feature Flags](optional_feature.md#feature-flags) - Available feature flags for advanced scenarios
-- [Getting Started](getting_started.md) - Basic installation and authentication
+- [Feature Flags](https://microsoft.github.io/fabric-cicd/latest/how_to/optional_feature/#feature-flags) - Available feature flags for advanced scenarios
+- [Getting Started](https://microsoft.github.io/fabric-cicd/latest/how_to/getting_started/#getting-started) - Basic installation and authentication
 - [Microsoft Fabric API Documentation](https://learn.microsoft.com/en-us/rest/api/fabric/) - Official API reference
