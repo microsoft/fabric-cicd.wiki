@@ -1,5 +1,3 @@
-## Development Tools
-
 The `devtools/` directory contains several scripts to help contributors test and debug their code changes before submitting pull requests.
 
 ### Debug Scripts
