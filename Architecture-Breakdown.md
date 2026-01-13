@@ -135,8 +135,8 @@ Configuration utilities:
 
 **Validation:**
 
- * Group of validation functions used to validate user input, such as workspace id, repository directory, environment, etc. 
- * Group of functions to check file types and library version. 
+ * Group of validation functions used to validate user input, such as `workspace id`, `repository directory`, `environment`, etc. 
+ * Group of functions to check file types and library version 
 
 ### _items Module
 
