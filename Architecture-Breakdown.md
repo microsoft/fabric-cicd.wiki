@@ -53,7 +53,7 @@ Dependency Management during Deployment:
  * Under the title which includes the release version and release date, the listed changes include a link to the associated GitHub issue
 
 
-### _common Module
+### Common Module (`_common`)
 
 **API Management:**
   * `FabricEndpoint` class is the communication layer between fabric-cicd and Microsoft Fabric’s REST APIs
@@ -138,7 +138,7 @@ Configuration utilities:
  * Group of validation functions used to validate user input, such as `workspace id`, `repository directory`, `environment`, etc. 
  * Group of functions to check file types and library version 
 
-### _items Module
+### Items Module (`_items`)
 
 * A file defined per Fabric item type supported in `fabric-cicd`
 * Used specifically in the publishing of items to a Fabric workspace
@@ -147,7 +147,7 @@ Configuration utilities:
 * The wrapper functions of the item types are called within the `publish_all_items()` function in a defined order
 
 
-### _parameter Module
+### Parameter Module (`_parameter`)
 
 **Supported Parameters:**
   * `find_replace`
