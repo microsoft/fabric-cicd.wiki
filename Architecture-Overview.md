@@ -4,12 +4,12 @@ The `fabric-cicd` package contains four modules:
 
 1. **fabric_cicd:**
    * The main and all-encompassing module most notably contains the `fabric_workspace.py` and `publish.py` files among other files and internal modules 
-2. **_common:**
-   * Internal module that contains various files that control different components used when running a deployment, including formatting, logging, API management, user input and file type validations, etc. 
-3. **_items:**
-   * Internal module in which a file exists per supported Fabric item type in `fabric-cicd`. Each file is named according to the item type defined which contains a wrapper publish function along with custom logic applicable for the defined item type
-4. **_parameter:**
-   * Internal module that contains the `_parameter.py` and `_utils.py` files responsible for the validation and load of the parameter YAML file as well as other parameterization-related features
+2. **Common:**
+   * Internal module (`_common`) that contains various files that control different components used when running a deployment, including formatting, logging, API management, user input and file type validations, etc. 
+3. **Items:**
+   * Internal module (`_items`) in which a file exists per supported Fabric item type in `fabric-cicd`. Each file is named according to the item type defined which contains a wrapper publish function along with custom logic applicable for the defined item type
+4. **Parameter:**
+   * Internal module (`_parameter`) that contains the `_parameter.py` and `_utils.py` files responsible for the validation and load of the parameter YAML file as well as other parameterization-related features
 
 
 ### Interface
