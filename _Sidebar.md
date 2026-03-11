@@ -4,7 +4,7 @@
 
 ## Engineering Guidelines
 ### - [How to build and run](How-to-build-and-run)
-### - [How to sideload locally the docs](Sideloading-the-Documentation)
+### - [How to sideload locally the docs](How-to-sideload-the-Documentation)
 ### - [Architecture Overview](Architecture-Overview)
 ### - [Architecture Breakdown](Architecture-Breakdown)
 ### - [Development Tools](Development-Tools)
