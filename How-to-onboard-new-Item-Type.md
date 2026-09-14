@@ -17,7 +17,7 @@ Before writing any code, confirm **all three** gates. If any gate fails, the ite
 
 > **Verify against the real API docs** — don't assume from the item name. If a doc URL 404s, try alternate kebab-case patterns or fall back to the [Fabric REST API root](https://learn.microsoft.com/en-us/rest/api/fabric/).
 
-**Exceptions:** Gates 1 and 3 may be waived case-by-case *with fabric-cicd team approval* (e.g., Notebook `.ipynb`). **Gate 2 has no exceptions.** Any approved exception must be documented as a known limitation in `docs/how_to/item_types.md`.
+**Exceptions:** Gate 3 may be waived case-by-case *with fabric-cicd team approval*. **Gates 1 and 2 have no exceptions.** Any approved exception must be documented as a known limitation in `docs/how_to/item_types.md`.
 
 ### Details to gather before implementation
 Have answers ready for the agent:
